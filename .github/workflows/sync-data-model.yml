@@ -1,0 +1,41 @@
+name: Sync data model
+
+# Once a day, compares the 3.0 data model with the one on the MagIC website and
+# opens a pull request when they differ. Nothing is deployed until it is merged.
+# The repository setting "Allow GitHub Actions to create and approve pull
+# requests" (Settings > Actions > General) must be on.
+on:
+  schedule:
+    - cron: '43 15 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-data-model
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: master
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Update the data model
+        run: node scripts/sync_data_model.js --summary "$RUNNER_TEMP/summary.md"
+      - name: Check the code
+        run: |
+          npm run type-check
+          npx jest sync_vocabularies
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/open_data_model_pr.sh "$RUNNER_TEMP/summary.md"

@@ -20,7 +20,8 @@
         "type-check": "tsc --pretty --noEmit",
         "format": "prettier --write **/*.{js,ts}",
         "lint": "eslint . --ext ts --ext js",
-        "test": "jest"
+        "test": "jest",
+        "data-model:sync": "node scripts/sync_data_model.js"
     },
     "dependencies": {
         "@opensearch-project/opensearch": "^1.0.2",
