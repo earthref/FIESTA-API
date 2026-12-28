@@ -19184,13 +19184,22 @@ const cvs = {
 				item: 'Department of Geomagnetism (Academy of Sciences, Czech Republic)',
 			},
 			{
+				item: 'Paleomagnetism Laboratory (Addis Ababa University, Ethiopia)',
+			},
+			{
 				item: 'Paleomagnetic Laboratory (AGICO Inc., Czech Republic)',
 			},
 			{
 				item: 'Centre Européen de Recherche et d’Enseignement des Géosciences de l’Environnement (CEREGE) (Aix en Provence, France)',
 			},
 			{
+				item: 'Paleomagnetic Laboratory (All-Russian Petroleum Research Exploration Institute VNIGRI, St. Petersburg, Russia)',
+			},
+			{
 				item: 'Alpine Laboratory of Paleomagnetism (ALP, Italy)',
+			},
+			{
+				item: 'Paleomagnetic Laboratory (A.P. Karpinsky Russian Geological Research Institute VSEGEI, St. Petersburg, Russia)',
 			},
 			{
 				item: 'Black Mountain Palaeomagnetic Laboratory (Australian National University, Australia)',
@@ -19202,10 +19211,19 @@ const cvs = {
 				item: 'Geomagnetism (British Geological Survey, UK)',
 			},
 			{
+				item: 'Paleomagnetism Laboratory (Byrd Polar Research Center, Ohio State University, USA)',
+			},
+			{
 				item: 'Paleomagnetics Laboratory (California Institute of Technology, USA)',
 			},
 			{
 				item: 'Archeomagnetism Laboratory (CENIEH Burgos, Spain)',
+			},
+			{
+				item: 'Laboratory of Rock Magnetism (Charles University, Czech Republic)',
+			},
+			{
+				item: 'Paleomagnetism and Environmental Magnetism Laboratory (China University of Geosciences, Beijing, China)',
 			},
 			{
 				item: 'Paleomagnetism and Geochronology Lab Beijing (Chinese Academy of Sciences, China)',
@@ -19256,10 +19274,31 @@ const cvs = {
 				item: 'Laboratory of Paleomagnetism (CSIC-IPNA, Spain)',
 			},
 			{
+				item: 'Paleomagnetism Laboratory (CSIR-National Geophysical Research Institute, Hyderabad, India)',
+			},
+			{
+				item: 'Palaeomagnetic Laboratory (Curtin University, Australia)',
+			},
+			{
+				item: 'Magnetics Laboratory (Dartmouth College, USA)',
+			},
+			{
 				item: 'Geophysics (Eberhard Karls Universität Tuebingen, Germany)',
 			},
 			{
+				item: 'Paleomagnetic Laboratory (Geological Institute, Russian Academy of Sciences, Moscow, Russia)',
+			},
+			{
+				item: 'Paleomagnetism Laboratory (Geological Survey of Canada, Ottawa, Canada)',
+			},
+			{
+				item: 'Paleomagnetism and Petrophysics Laboratory (Geological Survey of Canada, Pacific Geoscience Centre, Canada)',
+			},
+			{
 				item: 'Geophysical Laboratory (Geological Survey of Finland, Finland)',
+			},
+			{
+				item: 'University Paleomagnetism Lab (Florida State University, USA)',
 			},
 			{
 				item: 'Rock-magnetism and Paleomagnetism Laboratory (Geological Survey of Japan, Japan)',
@@ -19271,10 +19310,16 @@ const cvs = {
 				item: 'Laboratory for Paleo- and Rock Magnetism (GFZ German Research Centre for Geosciences, Potsdam, Germany)',
 			},
 			{
+				item: 'Paleomagnetic Lab (Harvard University, USA)',
+			},
+			{
 				item: 'Paleomagnetic Lab (Hebrew University of Jerusalem, Israel)',
 			},
 			{
 				item: 'Solid Earth Geophysics Research Laboratory (Helsinki University, Finland)',
+			},
+			{
+				item: 'Laboratorio de Paleomagnetismo Daniel A. Valencio (IGEBA, Universidad de Buenos Aires-CONICET, Argentina)',
 			},
 			{
 				item: 'Laboratory of AMS (Paleomagnetism) and Geophysical Prospection (IGME-Universidad de Zaragoza, Spain)',
@@ -19286,10 +19331,19 @@ const cvs = {
 				item: 'Paleomagnetic Laboratory (INGV, Italy)',
 			},
 			{
+				item: 'Paleomagnetism Laboratory (Institute of Earth Sciences, Academia Sinica, Taipei, Taiwan)',
+			},
+			{
+				item: 'Paleomagnetic Laboratory (Institute of Geology, Ufa Federal Research Centre, Russian Academy of Sciences, Russia)',
+			},
+			{
 				item: 'Earth and Planetary Magnetism (Institute of Geophysics Zurich, Germany)',
 			},
 			{
 				item: 'Laboratory of the Main Geomagnetic Field and Petromagnetism (Institute of Physics of the Earth (Moscow), Russia)',
+			},
+			{
+				item: 'Paleomagnetic Laboratory (Institute of Tibetan Plateau Research, Chinese Academy of Sciences, China)',
 			},
 			{
 				item: 'Geomechanics Laboratory, GEOLAB-CERENA (Instituto Superior Técnico, Portugal)',
@@ -19310,6 +19364,9 @@ const cvs = {
 				item: 'The Australian Archaeomagnetism Laboratory & Melbourne Human Origins Network (La Trobe University, Australia)',
 			},
 			{
+				item: 'Rock Magnetism Laboratory (Lakehead University, Canada)',
+			},
+			{
 				item: 'Environmental Magnetism and Palaeomagnetism (Lancaster University, UK)',
 			},
 			{
@@ -19319,6 +19376,9 @@ const cvs = {
 				item: 'Paleomagnetism Laboratory (Lehigh University, USA)',
 			},
 			{
+				item: 'Paleomagnetic Laboratory (Lomonosov Moscow State University, Russia)',
+			},
+			{
 				item: 'Paleomagnetic Lab (Lund University, Sweden)',
 			},
 			{
@@ -19326,6 +19386,9 @@ const cvs = {
 			},
 			{
 				item: 'Paleomagnetism Laboratory (Massachusetts Institute of Technology, USA)',
+			},
+			{
+				item: 'Paleomagnetics Laboratory (Memorial University of Newfoundland, Canada)',
 			},
 			{
 				item: 'Earth Magnetism Laboratory (Michigan Tech, USA)',
@@ -19364,7 +19427,13 @@ const cvs = {
 				item: 'Paleomagnetic laboratory (Polish Geological Institute, Poland)',
 			},
 			{
+				item: 'Palaeomagnetic Laboratory (S.I. Subbotin Institute of Geophysics, National Academy of Sciences of Ukraine, Kyiv, Ukraine)',
+			},
+			{
 				item: 'Laboratory of Earth’s Magnetism (Saint-Petersburg State University, Russia)',
+			},
+			{
+				item: 'Geophysical Observatory Borok (Schmidt Institute of Physics of the Earth, Russian Academy of Sciences, Russia)',
 			},
 			{
 				item: 'Paleomagnetic Lab (Scripps Institution of Oceanography, UCSD, USA)',
@@ -19373,7 +19442,16 @@ const cvs = {
 				item: 'Joint International Research Laboratory for Environmental and Social Archaeology (Shandong University, China)',
 			},
 			{
+				item: 'Paleomagnetism Laboratory (South China Sea Institute of Oceanology, Chinese Academy of Sciences, China)',
+			},
+			{
 				item: 'Stanford Paleomagnetism Laboratory (Stanford University, USA)',
+			},
+			{
+				item: 'Paleomagnetic Laboratory (State Key Laboratory of Continental Dynamics, Northwest University, China)',
+			},
+			{
+				item: 'Paleomagnetism Laboratory (State Key Laboratory of Marine Geology, Tongji University, China)',
 			},
 			{
 				item: 'School of Earth Science and Engineering (Sun Yat-sen University, China)',
@@ -19424,6 +19502,9 @@ const cvs = {
 				item: 'Laboratori de Paleomagnetisme (Universidad de Barcelona, Spain)',
 			},
 			{
+				item: 'Paleomagnetic Laboratory (University of Bergen, Norway)',
+			},
+			{
 				item: 'Marine Geophysics (Universitaet Bremen, Germany)',
 			},
 			{
@@ -19460,6 +19541,9 @@ const cvs = {
 				item: 'Paleomagnetic Lab (University of Iceland, Iceland)',
 			},
 			{
+				item: 'Paleomagnetism Laboratory (University of Johannesburg, South Africa)',
+			},
+			{
 				item: 'Deep Earth Research (University of Leeds, UK)',
 			},
 			{
@@ -19487,6 +19571,9 @@ const cvs = {
 				item: 'Paleomagnetics Lab (University of New Hampshire, USA)',
 			},
 			{
+				item: 'Paleomagnetism Laboratory (University of New Mexico, USA)',
+			},
+			{
 				item: 'School of Geosciences Paleomagnetic Lab (University of Oklahoma, USA)',
 			},
 			{
@@ -19497,6 +19584,9 @@ const cvs = {
 			},
 			{
 				item: 'Palaeomagnetism and Rock Magnetism (University of Oxford, UK)',
+			},
+			{
+				item: 'Paleomagnetic Laboratory (University of Pittsburgh, USA)',
 			},
 			{
 				item: 'Geodynamics and Palaeomagnetism (University of Plymouth, UK)',
@@ -19517,7 +19607,13 @@ const cvs = {
 				item: 'Paleomagnetism and Rock Magnetism Laboratory (University of Southern California, USA)',
 			},
 			{
+				item: 'Paleomagnetism Laboratory (University of Texas, Austin, USA)',
+			},
+			{
 				item: 'Paleomagnetic Laboratory (Atmosphere and Ocean Research Institute, University of Tokyo, Japan)',
+			},
+			{
+				item: 'Paleomagnetism Laboratory (University of Toronto Mississauga, Canada)',
 			},
 			{
 				item: 'Departamento de Geologia, Facultad de Ciencias Físicas y Matemáticas (Universidad de Chile, Santiago, Chile)',
@@ -19527,6 +19623,9 @@ const cvs = {
 			},
 			{
 				item: 'Palaeomagnetism Laboratory (University of Western Australia, Australia)',
+			},
+			{
+				item: 'Paleomagnetic Laboratory (University of Windsor, Canada)',
 			},
 			{
 				item: 'Paleomagnetic Laboratory (University of Wisconsin-Milwaukee, USA)',
@@ -19539,6 +19638,9 @@ const cvs = {
 			},
 			{
 				item: 'School of Geography Environment and Earth Sciences (Victoria University of Wellington, New Zealand)',
+			},
+			{
+				item: 'Paleomagnetic Laboratory (Vinogradov Institute of Geochemistry, Siberian Branch of the Russian Academy of Sciences, Irkutsk, Russia)',
 			},
 			{
 				item: 'Western Paleomagnetic & Petrophysical Laboratory (Western Science, Canada)',
