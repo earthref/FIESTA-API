@@ -11,11 +11,13 @@ const models = {
 const { cvs } = require('../configs/controlled_vocabularies.js');
 const { methodCodes } = require('../configs/magic/method_codes.js');
 
-let mcs = _.flattenDeep(
-	_.keys(methodCodes).map((type) =>
-		methodCodes[type].codes.map((code) => code.code)
-	)
-);
+// Built for each validator, since sync_vocabularies.ts can update methodCodes.
+const getMethodCodeList = () =>
+	_.flattenDeep(
+		_.keys(methodCodes).map((type) =>
+			methodCodes[type].codes.map((code) => code.code)
+		)
+	);
 
 Promise.each = async function (arr, fn) {
 	for (const item of arr) await fn(item);
@@ -24,6 +26,7 @@ Promise.each = async function (arr, fn) {
 class Validator extends Runner {
 	constructor({ runnerState }) {
 		super({ runnerState });
+		this.methodCodeList = getMethodCodeList();
 		this.reset();
 	}
 
@@ -505,7 +508,7 @@ class Validator extends Runner {
 
 			if (
 				_.includes(model.columns[column].validations, 'type("method_codes")') &&
-				_.indexOf(mcs, v) === -1
+				_.indexOf(this.methodCodeList, v) === -1
 			) {
 				this._addValidationError(
 					table,

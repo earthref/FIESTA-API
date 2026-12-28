@@ -31,6 +31,7 @@ import logger from 'koa-logger';
 import v1Handers from './v1/handlers';
 import v1InternalHanders from './v1/internal.handlers';
 import vNextHanders from './vNext/handlers';
+import { startVocabularySync } from './v1/libs/sync_vocabularies';
 
 const isTest = process.env.NODE_ENV === 'testing';
 export const isDev = isTest || process.env.TS_NODE_DEV;
@@ -185,4 +186,5 @@ console.log(
 	'FIESTA API is listening on port:',
 	(isTest && process.env.TEST_PORT) || process.env.PORT
 );
+startVocabularySync();
 export { API as default };

@@ -73,3 +73,13 @@ npm dev
 # API running at http://localhost:3100
 ```
 
+### Controlled vocabularies and method codes
+
+The MagIC website is the source of truth for these lists. Add or change entries in the [MagIC repository](https://github.com/earthref/MagIC), not here. The API downloads them when it starts and then every hour (`src/v1/libs/sync_vocabularies.ts`). If a download fails or looks incomplete, the API keeps the lists it has and tries again within 5 minutes. The copies in `src/v1/configs` are the fallback for starting while the website is unreachable.
+
+| Environment variable | Default | Purpose |
+| --- | --- | --- |
+| `MAGIC_URL` | `https://magic.earthref.org` | Website to download the lists from |
+| `VOCABULARY_SYNC_MINUTES` | `60` | Minutes between downloads; `0` turns syncing off |
+
+Test the sync with `npx jest sync_vocabularies`.
