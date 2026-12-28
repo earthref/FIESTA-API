@@ -83,3 +83,9 @@ The MagIC website is the source of truth for these lists. Add or change entries 
 | `VOCABULARY_SYNC_MINUTES` | `60` | Minutes between downloads; `0` turns syncing off |
 
 Test the sync with `npx jest sync_vocabularies`.
+
+### Data model
+
+`src/v1/configs/magic/data_models/3.0.js` is a copy of the 3.0 data model in the MagIC repository. The [Sync data model](.github/workflows/sync-data-model.yml) workflow checks it against the MagIC website once a day and opens a pull request when it is behind, because new columns and rules should be reviewed before they reach the API. Merging that pull request deploys the API.
+
+To check right away, run the workflow from the Actions tab, or run `npm run data-model:sync` and commit the result.

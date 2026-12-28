@@ -4,9 +4,9 @@
    https://github.com/earthref/MagIC, which is generated from the Google Sheet
    https://docs.google.com/spreadsheets/d/1ldYzO6WMyxfVT6gv3imKaZIVqvp97uPmWijT_ElpZnY
 
-   To update this file, replace everything from "const model" down with the
-   model from the MagIC file, keep the module.exports line at the end, and run
-   "npx prettier --write" on it.
+   .github/workflows/sync-data-model.yml checks it against the MagIC website once
+   a day and opens a pull request when it is behind. To update it yourself, run
+   "npm run data-model:sync".
 */
 
 const model = {
@@ -591,7 +591,6 @@ const model = {
 				},
 			},
 		},
-
 		locations: {
 			label: 'Locations',
 			position: 2,
@@ -1923,7 +1922,6 @@ const model = {
 				},
 			},
 		},
-
 		sites: {
 			label: 'Sites',
 			position: 3,
@@ -3592,7 +3590,6 @@ const model = {
 				},
 			},
 		},
-
 		samples: {
 			label: 'Samples',
 			position: 4,
@@ -4941,7 +4938,6 @@ const model = {
 				},
 			},
 		},
-
 		specimens: {
 			label: 'Specimens',
 			position: 5,
@@ -7980,7 +7976,6 @@ const model = {
 				},
 			},
 		},
-
 		measurements: {
 			label: 'Measurements',
 			position: 6,
@@ -9066,7 +9061,6 @@ const model = {
 				},
 			},
 		},
-
 		criteria: {
 			label: 'Criteria',
 			position: 7,
@@ -9160,7 +9154,6 @@ const model = {
 				},
 			},
 		},
-
 		ages: {
 			label: 'Ages',
 			position: 8,
@@ -9542,7 +9535,6 @@ const model = {
 				},
 			},
 		},
-
 		images: {
 			label: 'Images',
 			position: 9,
