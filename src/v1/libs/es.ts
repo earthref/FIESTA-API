@@ -132,12 +132,14 @@ async function esGetContributionData({
 	key?: string;
 	format?: 'txt' | 'json' | 'xls';
 } = {}): Promise<Record<string, unknown>[]> {
+	// Without a matching private key, only a published contribution is returned.
 	const doc = await esGetContribution({
 		repository,
 		id,
 		doi,
 		key,
 		source: 'contribution',
+		published: !key,
 	});
 	if (!doc) return;
 	if (format === 'txt') {
@@ -186,12 +188,14 @@ async function esGetContribution({
 	doi = '',
 	key = '',
 	source = '',
+	published = false,
 }: {
 	repository?: string;
 	id?: string;
 	doi?: string;
 	key?: string;
 	source?: string;
+	published?: boolean;
 } = {}): Promise<Record<string, unknown>[]> {
 	const must: Record<string, unknown>[] = [];
 	if (id) must.push({ term: { 'summary.contribution.id': id } });
@@ -201,7 +205,8 @@ async function esGetContribution({
 		});
 	if (key) must.push({ term: { 'summary.contribution._private_key': key } });
 	must.push({ term: { type: 'contribution' } });
-    // must.push({ term: { 'summary.contribution._is_activated': true } });
+	if (published)
+		must.push({ term: { 'summary.contribution._is_activated': true } });
 	const params: RequestParams.Search = {
 		index: indexes[repository],
 		_source: source,
