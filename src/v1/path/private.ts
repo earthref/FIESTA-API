@@ -9,6 +9,60 @@ import {
 	esReplacePrivate,
 	esGetContribution,
 } from '../libs/es';
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const { model } = require('../configs/magic/data_models/3.0.js');
+
+// The server sets these columns of the contribution row; every other column
+// (reference, lab_names, author, description, ...) comes from the uploaded file.
+const SERVER_COLUMNS = [
+	'id',
+	'contributor',
+	'version',
+	'timestamp',
+	'data_model_version',
+];
+
+const MODEL_COLUMNS = _.keys(model.tables.contribution.columns);
+
+function firstRow(rows: unknown): Record<string, unknown> {
+	const row = Array.isArray(rows) ? rows[0] : rows;
+	return _.isPlainObject(row) ? (row as Record<string, unknown>) : {};
+}
+
+// The contribution row to store: the uploaded columns the data model has (the
+// search index refuses any other), with the server's own columns from the
+// stored row on top.
+function contributionRow(
+	stored: unknown,
+	...uploaded: unknown[]
+): Record<string, unknown>[] {
+	return [
+		Object.assign(
+			{},
+			...uploaded.map((rows) =>
+				_.omit(_.pick(firstRow(rows), MODEL_COLUMNS), SERVER_COLUMNS)
+			),
+			_.pick(firstRow(stored), SERVER_COLUMNS)
+		),
+	];
+}
+
+// The stored contribution summary without the columns copied from the
+// contribution row, so that the summarizer takes them from the new row. The
+// looked-up reference metadata is dropped when the reference has changed.
+function summaryBase(
+	summary: Record<string, unknown>,
+	row: Record<string, unknown>
+): Record<string, unknown> {
+	const base = _.pickBy(
+		summary,
+		(value, key) => key[0] === '_' || SERVER_COLUMNS.includes(key)
+	);
+	const doi = _.toUpper(_.trim(_.get(base, '_reference.doi', '') as string));
+	if (doi && doi !== _.toUpper(_.trim(`${row.reference || ''}`)))
+		delete base._reference;
+	return base;
+}
 
 export default {
 	v1PrivateCreate: async (
@@ -99,13 +153,22 @@ export default {
 			}
 
 			// Create a new private contribution if this contribution is public.
-			if (prevContributionSummary['is_activated'] === 'true') {
+			// A published contribution is never changed in place.
+			let targetDoc = prevDoc;
+			if (prevContributionSummary['_is_activated'] === 'true') {
 				id = await esCreatePrivate({
 					repository,
 					contributor,
 					contributorName: `${user.name.given} ${user.name.family}`,
 				});
+				targetDoc = await esGetContribution({ repository, id: `${id}` });
+				if (targetDoc === undefined)
+					throw new Error(`Failed to create a new private contribution.`);
 			}
+			const targetSummary = targetDoc['summary']['contribution'];
+			const targetRows = _.get(targetDoc, 'contribution.contribution');
+			const prevRows = _.get(prevDoc, 'contribution.contribution');
+			const uploadedRows: unknown[] = [];
 			const doc = { type: "contribution", contribution: prevDoc['contribution'] || {}, summary: {} };
 
 			// Parse the files and overwrite contribution tables
@@ -123,8 +186,13 @@ export default {
                 );
 
                 doc.contribution = { ...doc.contribution, ...parser.json };
-                doc.contribution['contribution'] =
-                    prevDoc['contribution']['contribution'];
+                // The file's contribution row replaces the stored one; without
+                // one, the stored row is kept.
+                if (parser.json['contribution'])
+                    uploadedRows.push(parser.json['contribution']);
+                doc.contribution['contribution'] = uploadedRows.length
+                    ? contributionRow(targetRows, ...uploadedRows)
+                    : contributionRow(targetRows, prevRows);
                 fs.writeFileSync(
                     `magic_doc_${id}_prev.json`,
                     JSON.stringify(doc, null, 2)
@@ -140,7 +208,12 @@ export default {
                 );
                 const summarizer = new SummarizeContribution({});
                 await summarizer.preSummarizePromise(doc.contribution, {
-                    summary: { contribution: prevContributionSummary },
+                    summary: {
+                        contribution: summaryBase(
+                            targetSummary,
+                            doc.contribution['contribution'][0]
+                        ),
+                    },
                 });
                 fs.writeFileSync(
                     `magic_doc_${id}_presummarizer.json`,
@@ -218,13 +291,22 @@ export default {
 			}
 
 			// Create a new private contribution if this contribution is public.
-			if (prevContributionSummary['is_activated'] === 'true') {
+			// A published contribution is never changed in place.
+			let targetDoc = prevDoc;
+			if (prevContributionSummary['_is_activated'] === 'true') {
 				id = await esCreatePrivate({
 					repository,
 					contributor,
 					contributorName: `${user.name.given} ${user.name.family}`,
 				});
+				targetDoc = await esGetContribution({ repository, id: `${id}` });
+				if (targetDoc === undefined)
+					throw new Error(`Failed to create a new private contribution.`);
 			}
+			const targetSummary = targetDoc['summary']['contribution'];
+			const targetRows = _.get(targetDoc, 'contribution.contribution');
+			const prevRows = _.get(prevDoc, 'contribution.contribution');
+			const uploadedRows: unknown[] = [];
 			const doc = { type: "contribution", contribution: prevDoc['contribution'] || {}, summary: {} };
             let rows_added = 0;
 
@@ -243,13 +325,21 @@ export default {
                 );
 
                 _.keys(parser.json).forEach(table => {
+                    // The contribution table has one row: its columns are merged below.
+                    if (table === 'contribution') return;
                     doc.contribution[table] ||= [];
                     rows_added += parser.json[table].length;
                     doc.contribution[table].push(...parser.json[table]);
                 })
 
-                doc.contribution['contribution'] =
-                    prevDoc['contribution']['contribution'];
+                // The file's contribution columns are added to the stored row.
+                if (parser.json['contribution'])
+                    uploadedRows.push(parser.json['contribution']);
+                doc.contribution['contribution'] = contributionRow(
+                    targetRows,
+                    prevRows,
+                    ...uploadedRows
+                );
                 fs.writeFileSync(
                     `magic_doc_${id}_prev.json`,
                     JSON.stringify(doc, null, 2)
@@ -265,7 +355,12 @@ export default {
                 );
                 const summarizer = new SummarizeContribution({});
                 await summarizer.preSummarizePromise(doc.contribution, {
-                    summary: { contribution: prevContributionSummary },
+                    summary: {
+                        contribution: summaryBase(
+                            targetSummary,
+                            doc.contribution['contribution'][0]
+                        ),
+                    },
                 });
                 fs.writeFileSync(
                     `magic_doc_${id}_presummarizer.json`,
@@ -328,6 +423,22 @@ export default {
 			const repository: string =
 				repositories instanceof Array ? repositories[0] : repositories;
 			const id: string = ids instanceof Array ? ids[0] : ids;
+			const doc = await esGetContribution({
+				repository,
+				id,
+				source: 'summary.contribution._is_activated',
+			});
+			if (_.get(doc, 'summary.contribution._is_activated') === 'true') {
+				ctx.body = {
+					errors: [
+						{
+							message: `The contribution with ID ${id} is published and cannot be deleted.`,
+						},
+					],
+				};
+				ctx.status = 409;
+				return;
+			}
 			ctx.status = 200;
 			ctx.body = {
 				rowsDeleted: await esDeletePrivate({

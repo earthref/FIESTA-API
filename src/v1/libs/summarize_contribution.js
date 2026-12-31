@@ -1282,9 +1282,13 @@ class Summarizer extends Runner {
 			if (model.columns[column] && model.columns[column].type === 'List') {
 				this._initProp(summary, column, []);
 				if (!_.isArray(summary[column])) summary[column] = [];
+				// Push real array elements: named properties on an array are
+				// dropped when the summary is serialized.
 				if (row[column] && row[column].split)
 					row[column].split(':').forEach((val) => {
-						summary[column][_.trim(val)] = true;
+						val = _.trim(val);
+						if (val !== '' && !summary[column].includes(val))
+							summary[column].push(val);
 					});
 			} else if (
 				model.columns[column] &&
